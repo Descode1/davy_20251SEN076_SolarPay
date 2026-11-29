@@ -65,6 +65,14 @@ The dataset will provide real-world electricity consumption records for analysis
 
 *Dataset download, record count, and licence will be verified and documented before final submission.*
 
+### Dataset notice
+
+This project uses a subset of the original dataset *Data repository for Understanding long-term energy use in off-grid solar home systems in sub-Saharan Africa*, published by the University of Oxford.
+
+The original dataset is available from the [Oxford Research Archive](https://ora.ox.ac.uk/objects/uuid:3d8abe24-aebb-4b64-9771-01287089dcae). To keep this repository manageable, only a subset of the original data is included in this project. The subset is used for data analysis, normalization, database design, and testing.
+
+The included data is a subset of the original dataset and is not the complete dataset. Original values are preserved, and the subset selection method and size are documented. The dataset is not presented as original data collected by the SolarPay project.
+
 ## 6. Planned Database Tables
 
 The initial database design will include the following tables:
