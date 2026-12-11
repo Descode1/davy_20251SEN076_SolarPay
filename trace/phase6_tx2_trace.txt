@@ -1,0 +1,330 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Fri Dec 11 11:17:35 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:/ORACLE21/diag/rdbms/orcl/orcl/trace/orcl_ora_35172_solarpay_tx2.trc
+Sort options: exeela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+DECLARE
+    l_sql VARCHAR2(400);
+BEGIN
+    FOR i IN 1 .. 1000 LOOP
+        l_sql :=
+            'INSERT INTO consumption_records ' ||
+            '(consumption_id, system_id, hour_index, consumption_wh) VALUES (' ||
+            (999900000 + i) || ', 1, ' || (999099 + i) || ', 5.5)';
+        EXECUTE IMMEDIATE l_sql;
+    END LOOP;
+    COMMIT;
+END;
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.61       0.60          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.61       0.61          0          0          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108  
+********************************************************************************
+
+SQL ID: 306yhnzhrpcwn Plan Hash: 0
+
+INSERT INTO consumption_records (consumption_id, system_id, hour_index, 
+  consumption_wh) 
+VALUES
+ (999900767, 1, 999866, 5.5)
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.01          0          5        669           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.01          0          5        669           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  CONSUMPTION_RECORDS (cr=6 pr=0 pw=0 time=12923 us starts=1)
+
+********************************************************************************
+
+SQL ID: atyjf1c1tnfy1 Plan Hash: 0
+
+INSERT INTO consumption_records (consumption_id, system_id, hour_index, 
+  consumption_wh) 
+VALUES
+ (999900488, 1, 999587, 5.5)
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          2         15           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.01       0.00          0          2         15           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  CONSUMPTION_RECORDS (cr=3 pr=0 pw=0 time=6791 us starts=1)
+
+********************************************************************************
+
+SQL ID: d6qm7fz59mdab Plan Hash: 0
+
+INSERT INTO consumption_records (consumption_id, system_id, hour_index, 
+  consumption_wh) 
+VALUES
+ (999900444, 1, 999543, 5.5)
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          1         45           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.01       0.00          0          1         45           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  CONSUMPTION_RECORDS (cr=2 pr=0 pw=0 time=4468 us starts=1)
+
+********************************************************************************
+
+SQL ID: 21210mqyac9va Plan Hash: 0
+
+INSERT INTO consumption_records (consumption_id, system_id, hour_index, 
+  consumption_wh) 
+VALUES
+ (999900322, 1, 999421, 5.5)
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0         10           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0         10           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  CONSUMPTION_RECORDS (cr=1 pr=0 pw=0 time=5648 us starts=1)
+
+********************************************************************************
+
+SQL ID: 4kms4uqhhq3dz Plan Hash: 0
+
+INSERT INTO consumption_records (consumption_id, system_id, hour_index, 
+  consumption_wh) 
+VALUES
+ (999900170, 1, 999269, 5.5)
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0         10           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0         10           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  CONSUMPTION_RECORDS (cr=1 pr=0 pw=0 time=3702 us starts=1)
+
+********************************************************************************
+
+SQL ID: dmu8kcn03nvuw Plan Hash: 0
+
+INSERT INTO consumption_records (consumption_id, system_id, hour_index, 
+  consumption_wh) 
+VALUES
+ (999900227, 1, 999326, 5.5)
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0         10           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0         10           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  CONSUMPTION_RECORDS (cr=1 pr=0 pw=0 time=4689 us starts=1)
+
+********************************************************************************
+
+SQL ID: 7utt42n4dygxy Plan Hash: 0
+
+INSERT INTO consumption_records (consumption_id, system_id, hour_index, 
+  consumption_wh) 
+VALUES
+ (999900243, 1, 999342, 5.5)
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0         10           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0         10           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  CONSUMPTION_RECORDS (cr=1 pr=0 pw=0 time=3675 us starts=1)
+
+********************************************************************************
+
+SQL ID: 1qntz7yym03wj Plan Hash: 0
+
+INSERT INTO consumption_records (consumption_id, system_id, hour_index, 
+  consumption_wh) 
+VALUES
+ (999900016, 1, 999115, 5.5)
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0         12           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0         12           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  CONSUMPTION_RECORDS (cr=1 pr=0 pw=0 time=3442 us starts=1)
+
+********************************************************************************
+
+SQL ID: cpyd8yazdth49 Plan Hash: 0
+
+INSERT INTO consumption_records (consumption_id, system_id, hour_index, 
+  consumption_wh) 
+VALUES
+ (999900242, 1, 999341, 5.5)
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.01       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0         10           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.01       0.00          0          0         10           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 108     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  CONSUMPTION_RECORDS (cr=1 pr=0 pw=0 time=2977 us starts=1)
+
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.61       0.60          0          0          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.61       0.61          0          0          0           1
+
+Misses in library cache during parse: 1
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse     1001      2.38       2.60          0          0          0           0
+Execute   1001      0.84       0.83          0         47      10864        1001
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total     2002      3.22       3.44          0         47      10864        1001
+
+Misses in library cache during parse: 1000
+
+ 1002  user  SQL statements in session.
+    1  internal SQL statements in session.
+ 1003  SQL statements in session.
+********************************************************************************
+Trace file: C:/ORACLE21/diag/rdbms/orcl/orcl/trace/orcl_ora_35172_solarpay_tx2.trc
+Trace file compatibility: 12.2.0.0
+Sort options: exeela  
+       1  session in tracefile.
+    1002  user  SQL statements in trace file.
+       1  internal SQL statements in trace file.
+    1003  SQL statements in trace file.
+    1003  unique SQL statements in trace file.
+   19082  lines in trace file.
+       4  elapsed seconds in trace file.
+
+
