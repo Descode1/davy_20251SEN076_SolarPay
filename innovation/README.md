@@ -121,7 +121,33 @@ http://localhost:8080/ords/f?p=100.
 | `screenshots/04_consumption_monitoring.png` | page 5, live data |
 | `screenshots/05_alerts.png` | page 6, live data |
 
-## 5. Known limits
+## 5. Screenshots
+
+### Page 1 — Home
+
+![Home dashboard with live data](screenshots/00_home_overview.png)
+
+### Page 2 — Operations Overview
+
+![Operations overview with live data](screenshots/01_operations_overview.png)
+
+### Page 3 — Customer and Installation
+
+![Customer and installation report with live data](screenshots/02_customer_installation.png)
+
+### Page 4 — Prepaid Account
+
+![Prepaid account report with live data](screenshots/03_prepaid_account.png)
+
+### Page 5 — Consumption Monitoring
+
+![Consumption monitoring report with live data](screenshots/04_consumption_monitoring.png)
+
+### Page 6 — Alerts
+
+![Alerts report with live data](screenshots/05_alerts.png)
+
+## 6. Known limits
 
 - The recharge form is not built yet. Top-ups are still done through
   `PKG_SOLARPAY_BILLING.TOP_UP_ACCOUNT`.
