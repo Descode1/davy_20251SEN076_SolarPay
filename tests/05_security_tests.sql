@@ -34,7 +34,7 @@ select username,
 -- S1 + S2 + S3: application user
 -- ============================================================
 
-CONNECT sp_app_user/"SolarPay#2026"@127.0.0.1:1521/b_20251sen076_davy_sp_db
+CONNECT sp_app_user/"<your_password>"@127.0.0.1:1521/b_20251sen076_davy_sp_db
 
 select sys_context(
    'USERENV',
